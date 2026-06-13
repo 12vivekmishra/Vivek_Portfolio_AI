@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vivek Mishra — AI/ML Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #080b12;
+    --surface: #0d1220;
+    --surface2: #111827;
+    --border: rgba(99,179,237,0.12);
+    --cyan: #38bdf8;
+    --cyan-dim: rgba(56,189,248,0.15);
+    --cyan-glow: rgba(56,189,248,0.06);
+    --white: #f0f6ff;
+    --muted: #6b7ea0;
+    --accent: #f472b6;
+    --accent2: #a78bfa;
+    --green: #34d399;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Mono', monospace;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── Grain overlay ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Nav ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(8,11,18,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.1rem;
+    color: var(--cyan);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.78rem; letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+
+  /* ── Sections ── */
+  section { position: relative; z-index: 1; }
+
+  /* ── Hero ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 3rem 5rem;
+    overflow: hidden;
+  }
+  .hero-bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+  }
+  .hbc1 {
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(56,189,248,0.08) 0%, transparent 70%);
+    top: -200px; right: -200px;
+  }
+  .hbc2 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(167,139,250,0.06) 0%, transparent 70%);
+    bottom: 0; left: -100px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--cyan); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 2.5rem; height: 1px;
+    background: var(--cyan);
+  }
+
+  h1.hero-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+  h1.hero-name span { color: var(--cyan); }
+
+  .hero-title {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .hero-summary {
+    max-width: 600px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.9;
+    margin-bottom: 3rem;
+  }
+  .hero-summary strong { color: var(--white); font-weight: 400; }
+
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--cyan); color: var(--bg);
+    padding: 0.75rem 2rem; border-radius: 4px;
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent; color: var(--white);
+    padding: 0.75rem 2rem; border-radius: 4px;
+    border: 1px solid var(--border);
+    font-family: 'Syne', sans-serif; font-weight: 600;
+    font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .stat-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem; font-weight: 800;
+    color: var(--cyan);
+  }
+  .stat-label {
+    font-size: 0.72rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--muted);
+  }
+
+  /* ── Section headings ── */
+  .section-wrap { padding: 6rem 3rem; max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--cyan); margin-bottom: 0.6rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-label::before { content: '//'; color: var(--muted); }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1; margin-bottom: 1rem;
+  }
+  .section-sub { color: var(--muted); max-width: 500px; font-size: 0.88rem; line-height: 1.8; margin-bottom: 4rem; }
+
+  /* ── Skills ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.8rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .skill-card:hover { border-color: var(--cyan); transform: translateY(-4px); }
+  .skill-card-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .skill-card-title {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.85rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--cyan);
+    margin-bottom: 1.2rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag {
+    background: var(--cyan-dim);
+    color: var(--cyan);
+    border: 1px solid rgba(56,189,248,0.2);
+    padding: 0.3rem 0.75rem; border-radius: 99px;
+    font-size: 0.72rem; letter-spacing: 0.05em;
+  }
+  .tag-purple { background: rgba(167,139,250,0.12); color: var(--accent2); border-color: rgba(167,139,250,0.2); }
+  .tag-pink { background: rgba(244,114,182,0.12); color: var(--accent); border-color: rgba(244,114,182,0.2); }
+  .tag-green { background: rgba(52,211,153,0.12); color: var(--green); border-color: rgba(52,211,153,0.2); }
+
+  /* ── Experience ── */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 8px; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+  .timeline-item { position: relative; margin-bottom: 3rem; }
+  .timeline-dot {
+    position: absolute; left: -2.4rem; top: 6px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan);
+  }
+  .timeline-date {
+    font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--cyan); margin-bottom: 0.4rem;
+  }
+  .timeline-role {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 1.2rem; margin-bottom: 0.2rem;
+  }
+  .timeline-company {
+    color: var(--muted); font-size: 0.85rem; margin-bottom: 1rem;
+  }
+  .timeline-bullets { list-style: none; }
+  .timeline-bullets li {
+    color: var(--muted); font-size: 0.88rem; line-height: 1.8;
+    padding-left: 1.2rem; position: relative; margin-bottom: 0.4rem;
+  }
+  .timeline-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--cyan); }
+  .timeline-bullets strong { color: var(--white); font-weight: 400; }
+
+  /* ── Projects ── */
+  .projects-grid { display: flex; flex-direction: column; gap: 2rem; }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+  }
+  .project-card:hover { border-color: var(--cyan); transform: translateY(-3px); }
+  .project-card.reverse { grid-template-columns: 340px 1fr; }
+  .project-card.reverse .project-visual { order: -1; }
+
+  .project-content { padding: 2.5rem; }
+  .project-num {
+    font-size: 0.68rem; letter-spacing: 0.3em;
+    color: var(--muted); text-transform: uppercase; margin-bottom: 0.8rem;
+  }
+  .project-title {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 1.5rem; line-height: 1.2; margin-bottom: 0.5rem;
+  }
+  .project-subtitle {
+    color: var(--muted); font-size: 0.82rem;
+    font-family: 'Instrument Serif', serif; font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+  .project-section-title {
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--cyan); margin-bottom: 0.5rem; margin-top: 1.2rem;
+  }
+  .project-desc { color: var(--muted); font-size: 0.85rem; line-height: 1.85; }
+  .project-desc strong { color: var(--white); font-weight: 400; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.5rem; }
+
+  .impact-row { display: flex; gap: 1.5rem; margin-top: 1.2rem; flex-wrap: wrap; }
+  .impact-stat { text-align: center; }
+  .impact-val {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 1.5rem; color: var(--cyan);
+    display: block;
+  }
+  .impact-lab { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+  .project-visual {
+    background: var(--surface2);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 2rem; gap: 1rem;
+    border-left: 1px solid var(--border);
+  }
+  .project-card.reverse .project-visual { border-left: none; border-right: 1px solid var(--border); }
+
+  /* ── Architecture diagrams (pure CSS) ── */
+  .arch-diagram { width: 100%; }
+
+  /* RAG diagram */
+  .rag-flow { display: flex; flex-direction: column; gap: 0.6rem; width: 100%; }
+  .rag-node {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.6rem 1rem;
+    font-size: 0.72rem; letter-spacing: 0.08em;
+    color: var(--muted); position: relative;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .rag-node.active { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-glow); }
+  .rag-node .nd { font-size: 0.9rem; }
+  .rag-arrow { text-align: center; color: var(--muted); font-size: 0.8rem; }
+
+  /* Agent diagram */
+  .agent-ring { position: relative; width: 220px; height: 220px; }
+  .ring-center {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 70px; height: 70px; border-radius: 50%;
+    background: var(--cyan-dim); border: 2px solid var(--cyan);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.65rem; text-align: center; color: var(--cyan);
+    letter-spacing: 0.05em; line-height: 1.3;
+  }
+  .ring-item {
+    position: absolute;
+    width: 64px; height: 64px; border-radius: 50%;
+    background: var(--surface2); border: 1px solid var(--border);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 0.6rem; color: var(--muted); text-align: center; gap: 0.2rem;
+  }
+  .ring-item .ri-icon { font-size: 1.1rem; }
+
+  /* Anomaly chart */
+  .anom-chart { width: 100%; height: 140px; position: relative; }
+  .anom-chart svg { width: 100%; height: 100%; }
+
+  /* ── Education ── */
+  .edu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 3rem;
+    display: flex; gap: 3rem; align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .edu-badge {
+    width: 80px; height: 80px; border-radius: 12px;
+    background: var(--cyan-dim); border: 1px solid rgba(56,189,248,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; flex-shrink: 0;
+  }
+  .edu-degree {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 1.4rem; margin-bottom: 0.3rem;
+  }
+  .edu-school { color: var(--cyan); font-size: 0.9rem; margin-bottom: 0.5rem; }
+  .edu-year { color: var(--muted); font-size: 0.8rem; }
+  .edu-focus-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; }
+
+  /* ── Contact ── */
+  #contact { border-top: 1px solid var(--border); }
+  .contact-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 6rem 3rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    color: var(--muted); text-decoration: none;
+    font-size: 0.88rem; padding: 1rem 1.2rem;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .contact-link:hover { border-color: var(--cyan); color: var(--cyan); }
+  .contact-link-icon { font-size: 1.2rem; width: 2rem; text-align: center; }
+
+  /* ── Scroll animations ── */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 6px var(--cyan); }
+    50% { box-shadow: 0 0 18px var(--cyan); }
+  }
+  .timeline-dot { animation: pulse-dot 2s infinite; }
+
+  /* ── Divider ── */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center; padding: 2rem; color: var(--muted);
+    font-size: 0.72rem; letter-spacing: 0.1em;
+    border-top: 1px solid var(--border);
+    position: relative; z-index: 1;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    .section-wrap { padding: 4rem 1.5rem; }
+    #hero { padding: 7rem 1.5rem 4rem; }
+    .project-card, .project-card.reverse { grid-template-columns: 1fr; }
+    .project-card.reverse .project-visual { order: 0; }
+    .project-visual { border-left: none !important; border-right: none !important; border-top: 1px solid var(--border); }
+    .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .edu-card { flex-direction: column; gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">VM_</div>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-circle hbc1"></div>
+  <div class="hero-bg-circle hbc2"></div>
+
+  <div class="hero-eyebrow">Available for AI/ML Engineering Roles</div>
+  <h1 class="hero-name">Vivek<br/><span>Mishra</span></h1>
+  <p class="hero-title">AI/ML Engineer & GenAI Systems Builder</p>
+  <p class="hero-summary">
+    I build <strong>production-grade GenAI systems, RAG pipelines, and autonomous AI agents</strong> that solve real business problems. My work spans intelligent retrieval systems, anomaly detection, and AI-powered decision support — focused on reducing hallucinations, improving accuracy, and shipping explainable, enterprise-ready solutions.
+  </p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn-primary">View Projects</a>
+    <a href="#contact" class="btn-outline">Get in Touch</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-val">40%+</div>
+      <div class="stat-label">Retrieval Accuracy Gain</div>
+    </div>
+    <div>
+      <div class="stat-val">45%</div>
+      <div class="stat-label">Anomaly Detection Lift</div>
+    </div>
+    <div>
+      <div class="stat-val">55%</div>
+      <div class="stat-label">Faster Incident Response</div>
+    </div>
+    <div>
+      <div class="stat-val">5+</div>
+      <div class="stat-label">BI Dashboards Shipped</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-wrap">
+    <div class="section-label fade-up">Technical Expertise</div>
+    <h2 class="section-title fade-up">Skills &amp; Stack</h2>
+    <p class="section-sub fade-up">From LLM orchestration to data pipelines — a full toolkit for modern AI engineering.</p>
+
+    <div class="skills-grid">
+      <div class="skill-card fade-up">
+        <div class="skill-card-icon">🧠</div>
+        <div class="skill-card-title">GenAI &amp; LLMs</div>
+        <div class="skill-tags">
+          <span class="tag">LangChain</span>
+          <span class="tag">RAG Pipelines</span>
+          <span class="tag">FAISS</span>
+          <span class="tag">Chroma</span>
+          <span class="tag">Vector Indexing</span>
+          <span class="tag">Prompt Engineering</span>
+          <span class="tag">LLM Planning</span>
+        </div>
+      </div>
+      <div class="skill-card fade-up">
+        <div class="skill-card-icon">📊</div>
+        <div class="skill-card-title">ML &amp; Data Science</div>
+        <div class="skill-tags">
+          <span class="tag tag-purple">Scikit-Learn</span>
+          <span class="tag tag-purple">Isolation Forest</span>
+          <span class="tag tag-purple">Autoencoders</span>
+          <span class="tag tag-purple">Pandas</span>
+          <span class="tag tag-purple">NumPy</span>
+          <span class="tag tag-purple">Feature Engineering</span>
+          <span class="tag tag-purple">Model Evaluation</span>
+        </div>
+      </div>
+      <div class="skill-card fade-up">
+        <div class="skill-card-icon">⚙️</div>
+        <div class="skill-card-title">Programming &amp; Tools</div>
+        <div class="skill-tags">
+          <span class="tag tag-green">Python</span>
+          <span class="tag tag-green">SQL</span>
+          <span class="tag tag-green">MySQL</span>
+          <span class="tag tag-green">Power BI</span>
+          <span class="tag tag-green">Streamlit</span>
+          <span class="tag tag-green">Jupyter</span>
+          <span class="tag tag-green">Excel</span>
+        </div>
+      </div>
+      <div class="skill-card fade-up">
+        <div class="skill-card-icon">🏗️</div>
+        <div class="skill-card-title">System Design</div>
+        <div class="skill-tags">
+          <span class="tag tag-pink">Hybrid Retrieval</span>
+          <span class="tag tag-pink">Reranking</span>
+          <span class="tag tag-pink">Human-in-the-Loop</span>
+          <span class="tag tag-pink">Confidence Scoring</span>
+          <span class="tag tag-pink">Root-Cause Analysis</span>
+          <span class="tag tag-pink">Pipeline Automation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-wrap">
+    <div class="section-label fade-up">Career Timeline</div>
+    <h2 class="section-title fade-up">Work Experience</h2>
+    <p class="section-sub fade-up">Turning raw data into decisions and insight for real business stakeholders.</p>
+
+    <div class="timeline">
+      <div class="timeline-item fade-up">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Jun 2025 – Nov 2025</div>
+        <div class="timeline-role">Data Analyst</div>
+        <div class="timeline-company">Askgalore Pvt. Ltd.</div>
+        <ul class="timeline-bullets">
+          <li>Automated end-to-end reporting pipelines using <strong>Python &amp; SQL</strong>, eliminating manual data processing bottlenecks and delivering more reliable insights to business stakeholders.</li>
+          <li>Designed and deployed <strong>5+ interactive Power BI dashboards</strong> tracking KPIs across departments — translating complex data into actionable, real-time decision support.</li>
+          <li>Led <strong>3 cross-functional data analysis initiatives</strong>, partnering with non-technical teams to surface strategic recommendations backed by empirical analysis.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-wrap">
+    <div class="section-label fade-up">Selected Work</div>
+    <h2 class="section-title fade-up">AI Projects</h2>
+    <p class="section-sub fade-up">End-to-end systems — from architecture to measurable production impact.</p>
+
+    <div class="projects-grid">
+
+      <!-- PROJECT 1: RAG -->
+      <div class="project-card fade-up">
+        <div class="project-content">
+          <div class="project-num">Project 01</div>
+          <h3 class="project-title">Enterprise-Grade RAG System</h3>
+          <p class="project-subtitle">Semantic Search &amp; Question Answering at Scale</p>
+
+          <div class="project-section-title">The Problem</div>
+          <p class="project-desc">
+            Enterprise knowledge bases are sprawling and unstructured. Standard keyword search fails to surface contextually relevant documents, leading to missed insights, slow workflows, and LLM hallucinations caused by poor context retrieval.
+          </p>
+
+          <div class="project-section-title">The Solution</div>
+          <p class="project-desc">
+            Engineered a full <strong>Retrieval-Augmented Generation pipeline</strong> combining FAISS vector indexing, hybrid sparse-dense retrieval, and LLM-based query planning. Documents are chunked intelligently, semantically embedded, and reranked before being passed to the LLM — ensuring only the highest-quality context reaches the model.
+          </p>
+
+          <div class="impact-row">
+            <div class="impact-stat"><span class="impact-val">40%+</span><span class="impact-lab">Retrieval Accuracy</span></div>
+            <div class="impact-stat"><span class="impact-val">↓ Hall.</span><span class="impact-lab">Reduced Hallucinations</span></div>
+            <div class="impact-stat"><span class="impact-val">Prec/Rec</span><span class="impact-lab">Evaluation Metrics</span></div>
+          </div>
+
+          <div class="project-tech">
+            <span class="tag">LangChain</span><span class="tag">FAISS</span><span class="tag">LLMs</span>
+            <span class="tag">Python</span><span class="tag">Hybrid Retrieval</span><span class="tag">Reranking</span>
+          </div>
+        </div>
+
+        <div class="project-visual">
+          <div style="font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:0.8rem;">System Architecture</div>
+          <div class="rag-flow arch-diagram">
+            <div class="rag-node"><span class="nd">📄</span> Document Ingestion &amp; Chunking</div>
+            <div class="rag-arrow">↓</div>
+            <div class="rag-node"><span class="nd">🔢</span> Semantic Embedding</div>
+            <div class="rag-arrow">↓</div>
+            <div class="rag-node active"><span class="nd">⚡</span> FAISS Vector Index</div>
+            <div class="rag-arrow">↓</div>
+            <div class="rag-node"><span class="nd">🔀</span> Hybrid Retrieval + Reranking</div>
+            <div class="rag-arrow">↓</div>
+            <div class="rag-node active"><span class="nd">🧠</span> LLM-Based Query Planning</div>
+            <div class="rag-arrow">↓</div>
+            <div class="rag-node"><span class="nd">✅</span> Answer + Faithfulness Eval</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 2: AGENT -->
+      <div class="project-card reverse fade-up">
+        <div class="project-content">
+          <div class="project-num">Project 02</div>
+          <h3 class="project-title">Autonomous AI Decision-Support Agent</h3>
+          <p class="project-subtitle">LLM Planning + Deterministic Business Rules</p>
+
+          <div class="project-section-title">The Problem</div>
+          <p class="project-desc">
+            Operational decision-making in enterprises is slow, inconsistent, and often opaque. Analysts spend hours manually reviewing metrics to surface decisions that could be automated — but pure ML black boxes lack the explainability required for enterprise adoption.
+          </p>
+
+          <div class="project-section-title">The Solution</div>
+          <p class="project-desc">
+            Designed an <strong>autonomous AI agent</strong> that blends LLM-based reasoning with deterministic business rules. The agent ingests real company metrics from Excel/CSV, analyses trends, and surfaces operational decisions with <strong>confidence scores</strong>. A human-in-the-loop escalation layer ensures high-stakes decisions are auditable and enterprise-ready.
+          </p>
+
+          <div class="impact-row">
+            <div class="impact-stat"><span class="impact-val">HITL</span><span class="impact-lab">Human-in-the-Loop</span></div>
+            <div class="impact-stat"><span class="impact-val">🔍</span><span class="impact-lab">Fully Explainable</span></div>
+            <div class="impact-stat"><span class="impact-val">Real</span><span class="impact-lab">Live Company Data</span></div>
+          </div>
+
+          <div class="project-tech">
+            <span class="tag tag-purple">LangChain</span><span class="tag tag-purple">LLMs</span>
+            <span class="tag tag-purple">Python</span><span class="tag tag-purple">Excel/CSV</span>
+            <span class="tag tag-purple">Confidence Scoring</span>
+          </div>
+        </div>
+
+        <div class="project-visual">
+          <div style="font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;">Agent Architecture</div>
+          <div class="agent-ring">
+            <div class="ring-center" style="font-family:'Syne',sans-serif;font-weight:800;font-size:0.6rem;">LLM<br/>CORE<br/>AGENT</div>
+            <!-- top -->
+            <div class="ring-item" style="top:0;left:50%;transform:translateX(-50%)">
+              <span class="ri-icon">📊</span>
+              <span style="font-size:0.55rem;">Metric<br/>Ingestion</span>
+            </div>
+            <!-- right -->
+            <div class="ring-item" style="top:50%;right:0;transform:translateY(-50%)">
+              <span class="ri-icon">📏</span>
+              <span style="font-size:0.55rem;">Biz<br/>Rules</span>
+            </div>
+            <!-- bottom -->
+            <div class="ring-item" style="bottom:0;left:50%;transform:translateX(-50%)">
+              <span class="ri-icon">🧑‍💼</span>
+              <span style="font-size:0.55rem;">HITL<br/>Escalation</span>
+            </div>
+            <!-- left -->
+            <div class="ring-item" style="top:50%;left:0;transform:translateY(-50%)">
+              <span class="ri-icon">🎯</span>
+              <span style="font-size:0.55rem;">Confidence<br/>Score</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 3: ANOMALY -->
+      <div class="project-card fade-up">
+        <div class="project-content">
+          <div class="project-num">Project 03</div>
+          <h3 class="project-title">Intelligent Anomaly Detection System</h3>
+          <p class="project-subtitle">Isolation Forest + Autoencoders + Interactive BI</p>
+
+          <div class="project-section-title">The Problem</div>
+          <p class="project-desc">
+            Rule-based anomaly detection systems are brittle — they miss novel failure patterns and generate excessive false positives. Incident investigation is manual, slow, and expensive, delaying response times across operations teams.
+          </p>
+
+          <div class="project-section-title">The Solution</div>
+          <p class="project-desc">
+            Built a dual-model anomaly detection pipeline combining <strong>Isolation Forest</strong> (for fast, interpretable outlier scoring) and <strong>Autoencoders</strong> (for deep pattern learning) on large datasets. The system generates automated root-cause analysis reports and feeds findings into an <strong>interactive Power BI layer</strong> for real-time visualisation.
+          </p>
+
+          <div class="impact-row">
+            <div class="impact-stat"><span class="impact-val">45%</span><span class="impact-lab">Detection Accuracy Lift</span></div>
+            <div class="impact-stat"><span class="impact-val">55%</span><span class="impact-lab">Faster Incident Triage</span></div>
+            <div class="impact-stat"><span class="impact-val">Auto</span><span class="impact-lab">Root-Cause Reports</span></div>
+          </div>
+
+          <div class="project-tech">
+            <span class="tag tag-green">Scikit-Learn</span><span class="tag tag-green">Autoencoders</span>
+            <span class="tag tag-green">Isolation Forest</span><span class="tag tag-green">Power BI</span>
+            <span class="tag tag-green">Python</span>
+          </div>
+        </div>
+
+        <div class="project-visual">
+          <div style="font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;">Detection Signal</div>
+          <!-- SVG anomaly chart -->
+          <svg viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:120px;">
+            <defs>
+              <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.2"/>
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <!-- Grid lines -->
+            <line x1="0" y1="90" x2="260" y2="90" stroke="rgba(99,179,237,0.08)" stroke-width="1"/>
+            <line x1="0" y1="60" x2="260" y2="60" stroke="rgba(99,179,237,0.08)" stroke-width="1"/>
+            <line x1="0" y1="30" x2="260" y2="30" stroke="rgba(99,179,237,0.08)" stroke-width="1"/>
+            <!-- Area fill -->
+            <path d="M10,75 L30,70 L50,72 L70,68 L90,70 L110,65 L130,67 L150,20 L170,68 L190,66 L210,70 L230,68 L250,72 L250,110 L10,110 Z"
+              fill="url(#lineGrad)"/>
+            <!-- Main line -->
+            <polyline points="10,75 30,70 50,72 70,68 90,70 110,65 130,67 150,20 170,68 190,66 210,70 230,68 250,72"
+              fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- Anomaly spike -->
+            <circle cx="150" cy="20" r="5" fill="#f472b6" opacity="0.9"/>
+            <line x1="150" y1="20" x2="150" y2="110" stroke="#f472b6" stroke-width="1" stroke-dasharray="3,3" opacity="0.4"/>
+            <text x="155" y="16" fill="#f472b6" font-size="8" font-family="DM Mono,monospace">ANOMALY</text>
+            <!-- Baseline label -->
+            <text x="5" y="107" fill="rgba(107,126,160,0.6)" font-size="7" font-family="DM Mono,monospace">baseline</text>
+          </svg>
+          <div style="font-size:0.65rem;color:var(--muted);text-align:center;margin-top:0.5rem;letter-spacing:0.05em;">Dual-model outlier detection on live metrics</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-wrap">
+    <div class="section-label fade-up">Academic Background</div>
+    <h2 class="section-title fade-up">Education</h2>
+    <p class="section-sub fade-up">Grounded in AI fundamentals, applied through real engineering.</p>
+
+    <div class="edu-card fade-up">
+      <div class="edu-badge">🎓</div>
+      <div>
+        <div class="edu-degree">B.Tech — Artificial Intelligence</div>
+        <div class="edu-school">SAGE University, Bhopal</div>
+        <div class="edu-year">Graduating 2025 · Full-time · On-campus</div>
+        <div class="edu-focus-list">
+          <span class="tag">Machine Learning</span>
+          <span class="tag">Deep Learning</span>
+          <span class="tag">Natural Language Processing</span>
+          <span class="tag">Data Structures &amp; Algorithms</span>
+          <span class="tag tag-purple">AI System Design</span>
+          <span class="tag tag-purple">Python Engineering</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="fade-up">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title" style="margin-bottom:1rem;">Let's Build<br/><span style="color:var(--cyan);">Something.</span></h2>
+      <p style="color:var(--muted);font-size:0.88rem;line-height:1.9;max-width:380px;">
+        Open to AI/ML engineering roles, GenAI product collaborations, and interesting problems. I move fast and ship production-quality systems.
+      </p>
+    </div>
+    <div class="contact-links fade-up">
+      <a href="mailto:vivekmishraa622@gmail.com" class="contact-link">
+        <span class="contact-link-icon">✉️</span>
+        vivekmishraa622@gmail.com
+      </a>
+      <a href="tel:7415149775" class="contact-link">
+        <span class="contact-link-icon">📱</span>
+        +91 74151 49775
+      </a>
+      <a href="https://linkedin.com/in/vivek-mishraa" target="_blank" class="contact-link">
+        <span class="contact-link-icon">💼</span>
+        linkedin.com/in/vivek-mishraa
+      </a>
+      <a href="https://github.com/12vivekmishra" target="_blank" class="contact-link">
+        <span class="contact-link-icon">🐙</span>
+        github.com/12vivekmishra
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed &amp; built by Vivek Mishra · AI/ML Engineer · 2025</p>
+</footer>
+
+<script>
+  // Scroll-triggered fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 4) * 0.08}s`;
+    observer.observe(el);
+  });
+
+  // Nav active link highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--cyan)' : '';
+    });
+  });
+</script>
+</body>
+</html>
